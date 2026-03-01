@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-create-sessions" author="backend">
+        <createTable tableName="sessions">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="employee_id" type="uuid">
+                <constraints nullable="false"
+                             foreignKeyName="fk_sessions_employee"
+                             references="employees(id)"/>
+            </column>
+            <column name="refresh_token" type="varchar(64)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="is_expired" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp with time zone">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp with time zone">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="sessions" indexName="idx_sessions_refresh_token">
+            <column name="refresh_token"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
